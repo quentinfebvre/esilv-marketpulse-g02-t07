@@ -483,3 +483,9 @@ To run the application from the project root, execute:
 ```bash
 python src/main.py
 ```
+## TD12 Integration & Release Summary
+
+- **Direct dependencies (`requirements.txt`):** `yfinance`, `dash`, `plotly`.
+- **Canonical entrypoints:** `python src/main.py` (CLI) and `python src/dashboard.py` (Dash on port `8050`).
+- **Bloomberg mode & environment note:** `APPROVED_SAMPLE` is validated locally; `LIVE` Bloomberg execution requires an authorized Bloomberg terminal environment (`blpapi`) and is not available in standard Codespaces.
+- **Verification:** CLI output, snapshot/dashboard series consistency (`tests/test_consistency.py`), and unit tests verified from repository root.
