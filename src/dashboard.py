@@ -78,7 +78,7 @@ def create_base_100_figure(snapshot, theme, show_benchmark=True):
         plot_bgcolor=colors["card"],
         font={"color": colors["text"]},
         margin={"l": 40, "r": 20, "t": 50, "b": 40},
-        legend={"orientation": "h"},
+        legend={"orientation": "h", "x": 1, "xanchor": "right", "y": 1.02, "yanchor": "bottom"},
     )
     fig.update_xaxes(type="category")
     return fig
@@ -133,11 +133,24 @@ def render_kpis(snapshot, theme):
         style={"display": "flex", "gap": "12px", "flexWrap": "wrap"},
     )
 
+def load_default_snapshot():
+    """Build the snapshot from the configured instruments and the project data."""
+    from src.main import build_market_snapshot, filter_prices, load_instruments, load_prices
+
+    instruments = load_instruments()
+    prices = load_prices()
+    instrument = instruments["instrument"]
+    benchmark = instruments["benchmark"]
+    return build_market_snapshot(
+        filter_prices(prices, instrument["ticker"]),
+        filter_prices(prices, benchmark["ticker"]),
+        instrument_ticker=instrument["ticker"],
+        benchmark_ticker=benchmark["ticker"],
+    )
 
 def create_app(snapshot=None):
     if snapshot is None:
-        from src.main import build_market_snapshot
-        snapshot = build_market_snapshot()
+        snapshot = load_default_snapshot()
 
     app = Dash(__name__)
     app.title = "MarketPulse"
